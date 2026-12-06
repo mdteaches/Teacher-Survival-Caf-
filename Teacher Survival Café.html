@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teacher Survival Café</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a warm, wry neighbourhood bookstore café for tired teachers, with real teaching content inside
+   IDEA   the bookshop café itself: painted shop sign, shelves of spines, library catalogue cards, staff-pick shelf talkers
+   PICTURE a navy bookshop wall with two wooden shelves of colourful spines (one per strategy, clickable) and a mug on the shelf
+   COLOUR navy wall ground, white reading floor, spine colours (oxblood, teal, mustard, plum), kraft paper for shelf talkers
+   TYPE   Alfa Slab One for the sign and covers, Patrick Hand for handwritten talkers, Atkinson Hyperlegible for reading
+   LAYOUT laptop: sign + blind-date book across the top, shelves full width below; phone: sign, shelves scroll sideways, blind date */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#14161e);--ink:light-dark(#1d1f2a,#ece8df);--soft:light-dark(#545968,#a9adb9);--line:light-dark(#e2ddd2,#2d3141);--card:light-dark(#fffdf8,#1c1f2b);--wall:#1e2440;--wall2:#151a31;--warm:#fff3dc;--kraft:#e3cba1;--kink:#2a2116;--wood:#7a4e2d;--wood2:#55341d;--ox:#8e2c3b;--teal:#1f6f78;--mus:#d9a43a;--plum:#6b3f69;--navy:#2b3a67;--coral:#e0775b;--red:light-dark(#b8322a,#e0675e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:96px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p{margin:0}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--mus);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.shop{background:radial-gradient(ellipse 60% 50% at 30% 0%,rgba(255,210,140,.22),transparent 70%),radial-gradient(ellipse 40% 40% at 85% 5%,rgba(255,210,140,.14),transparent 70%),var(--wall);color:var(--warm);padding-bottom:0}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;align-items:center;margin-bottom:clamp(20px,3vw,36px)}
+.top a{color:#d8d2c4;text-decoration:none;font-weight:700;padding:10px 0}
+.top a:hover{color:#fff}
+.top nav{display:flex;flex-wrap:wrap;gap:4px 22px}
+.open{font-family:"Patrick Hand",cursive;font-size:20px;color:var(--mus)}
+.sign{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.course{color:#c9c3b5;font-size:15px;font-weight:700}
+.shop h1{font-family:"Alfa Slab One",serif;font-weight:400;font-size:clamp(44px,7vw,92px);line-height:1;letter-spacing:-.01em;color:var(--warm);margin-top:8px;text-wrap:balance}
+.lede{font-size:clamp(17px,1.6vw,20px);margin-top:14px;max-width:40ch;color:#efe6d4}
+.by{margin-top:10px;color:#c9c3b5;font-size:15px}.by b{color:var(--warm)}
+.blind{position:relative;background:var(--kraft);color:var(--kink);border-radius:6px;padding:22px 22px 18px;box-shadow:0 10px 0 rgba(0,0,0,.25);transform:rotate(1.2deg);overflow:hidden}
+.blind::before{content:"";position:absolute;top:0;bottom:0;left:62%;width:10px;background:#b23a3a;opacity:.85}
+.blind>*{position:relative}
+.blind .lab{font-family:"Patrick Hand",cursive;font-size:24px;line-height:1.1}
+.blind .hint{font-family:"Patrick Hand",cursive;font-size:21px;margin-top:8px;line-height:1.3;max-width:20ch}
+.blind h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:28px;line-height:1.1;margin-top:8px}
+.blind .txt{font-size:15px;margin-top:6px;max-width:30ch}
+.blind .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.btn{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--kink);color:var(--kraft);font-weight:700;cursor:pointer}
+.btn:hover{background:#4a3b28}
+.blind a{color:var(--kink);font-weight:700}
+.blind.pop .reveal{animation:pop .45s ease}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (max-width:860px){.sign{grid-template-columns:minmax(0,1fr)}.blind{transform:none}}
+</style>
+<section class="band shop" id="shop" aria-labelledby="title">
+ <div class="wrap">
+  <header class="top">
+   <span class="open">Open every school day · refills free during report cards</span>
+   <nav aria-label="Sections"><a href="#paperbacks">Paperbacks</a><a href="#staff-picks">Staff picks</a><a href="#owner">Owner’s note</a></nav>
+  </header>
+  <div class="sign">
+   <div>
+    <p class="course">EDUC 4736 · Introduction to Curriculum Studies · Assignment 4: Teacher Toolkit</p>
+    <h1 id="title">Teacher Survival Café</h1>
+    <p class="lede">Books, coffee, and thirty instructional strategies to get any class through any day. Pull one off the shelf.</p>
+    <p class="by">Curated by <b>Madison Devlin</b>, teacher candidate · December 2026</p>
+   </div>
+   <div class="blind" id="blind" aria-live="polite">
+    <p class="lab">Blind date with a strategy</p>
+    <div id="bWrapped"><p class="hint" id="bHint">“gets every kid talking · works in any subject · five minutes”</p></div>
+    <div class="reveal" id="bOpen" hidden><h2 id="bName"></h2><p class="txt" id="bTxt"></p></div>
+    <div class="row"><button class="btn" id="bBtn" type="button">Unwrap it</button><a href="#" id="bLink" hidden>Find it on the shelf</a></div>
+   </div>
+  </div>
+ </div>
+ <style>
+ .shelves{margin-top:clamp(28px,4vw,48px);max-width:1240px;margin-inline:auto}
+ .shelf{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;padding:14px 6px 0;scrollbar-width:thin}
+ .ledge{height:18px;background:linear-gradient(#946240,var(--wood) 30%,var(--wood2));border-radius:2px;box-shadow:0 8px 14px rgba(0,0,0,.35)}
+ .tag{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;color:#d8d2c4;font-size:15px;padding:8px 4px 22px}
+ .tag b{font-family:"Patrick Hand",cursive;font-weight:400;font-size:22px;color:var(--warm)}
+ .spine{flex:1 0 46px;display:flex;align-items:center;justify-content:center;padding:10px 4px;border-radius:3px 3px 0 0;text-decoration:none;writing-mode:vertical-rl;font-weight:700;font-size:13.5px;line-height:1.15;text-align:center;box-shadow:inset 3px 0 0 rgba(255,255,255,.14),inset -4px 0 0 rgba(0,0,0,.18);transition:transform .2s}
+ .spine:hover,.spine:focus-visible{transform:translateY(-10px)}
+ .spine.hc{flex:1 0 64px;font-family:"Alfa Slab One",serif;font-weight:400;font-size:15px;border-radius:4px 4px 0 0;box-shadow:inset 0 14px 0 -10px rgba(255,255,255,.25),inset 0 -16px 0 -12px rgba(255,255,255,.25),inset -5px 0 0 rgba(0,0,0,.2)}
+ .mug{flex:0 0 96px;height:96px;align-self:flex-end}
+ </style>
+ <div class="shelves" aria-label="Bookshelf of strategies">
+  <div class="shelf" id="shelfA"></div><div class="ledge"></div>
+  <p class="tag"><b>Paperbacks · Part A</b><span>20 quick reads for any lesson</span></p>
+  <div class="shelf" id="shelfB"></div><div class="ledge"></div>
+  <p class="tag"><b>Staff picks · Part B</b><span>10 survival specials, reviewed in full</span></p>
+ </div>
+</section>
+
+<style>
+.tools{position:relative;z-index:5;background:var(--bg);padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+@media (min-width:900px){.tools{position:sticky;top:0}}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font-weight:700;cursor:pointer}
+.chip:hover{border-color:var(--soft)}
+.chip[aria-pressed=true]{background:var(--wall);border-color:var(--wall);color:var(--warm)}
+.search{display:flex;align-items:center;gap:8px;margin-left:auto}
+.search label{font-weight:700;color:var(--soft);font-size:15px}
+.search input{width:min(240px,60vw);min-height:44px;font-size:16px;padding:0 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.count{width:100%;font-size:15px;color:var(--soft)}
+</style>
+<div class="tools" role="search">
+ <div class="wrap">
+  <div class="chips" id="chips" aria-label="Filter by subject"></div>
+  <div class="search"><label for="q">Search the shelves</label><input id="q" type="search" placeholder="jigsaw, retell, math…" autocomplete="off"></div>
+  <p class="count" id="count">Showing all 30 strategies</p>
+ </div>
+</div>
+
+<style>
+.sec-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px 48px;align-items:end;margin-bottom:12px}
+.sec-head h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:clamp(36px,4.6vw,52px);line-height:1.05;color:var(--ink)}
+.kicker{font-family:"Patrick Hand",cursive;font-size:24px;color:var(--red)}
+.sec-head p{color:var(--soft);max-width:62ch}
+.group{margin-top:36px}
+.group h3{font-family:"Patrick Hand",cursive;font-weight:400;font-size:32px;line-height:1.1}
+.group h3 span{font-family:"Atkinson Hyperlegible",sans-serif;font-size:16px;font-weight:700;color:var(--soft);margin-left:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:18px;margin-top:14px}
+.ap{position:relative;background:var(--card);border:1px solid var(--line);border-radius:4px;padding:14px 18px 30px;box-shadow:0 2px 0 var(--line);display:flex;flex-direction:column;gap:8px}
+.ap::after{content:"";position:absolute;bottom:10px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--bg);border:1px solid var(--line)}
+.ap .call{display:flex;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;color:var(--soft);padding-bottom:6px;border-bottom:2px solid var(--red)}
+.ap h4{font-size:21px;line-height:1.2;font-weight:700}
+.ap p{font-size:16px;line-height:1.55}
+.pairs{margin-top:auto;font-size:14px;color:var(--soft);font-weight:700}
+.flash{animation:flash 1.8s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 4px var(--mus)}100%{box-shadow:0 0 0 0 transparent}}
+.empty{display:none;margin-top:24px;padding:24px;border:2px dashed var(--line);border-radius:10px;font-family:"Patrick Hand",cursive;font-size:26px;color:var(--soft);text-align:center}
+@media (max-width:760px){.sec-head{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="paperbacks" aria-labelledby="apH">
+ <div class="wrap">
+  <div class="sec-head">
+   <div><p class="kicker">Part A</p><h2 id="apH">The paperback wall</h2></div>
+   <p>Twenty quick reads, each catalogued under 371.3, the library’s home for teaching methods. They’re shelved in three sections: group reads (cooperative learning), maps and charts (graphic organizers and visual tools), and the story corner (literacy, oral language and drama).</p>
+  </div>
+  <div id="apList"></div>
+  <p class="empty" id="apEmpty">Nothing on these shelves matches. Try another subject.</p>
+ </div>
+</section>
+
+<style>
+#staff-picks{background:light-dark(#f4efe4,#191c27);border-block:1px solid var(--line)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 28px;margin:6px 0 10px;color:var(--soft);font-size:15px}
+.legend b{color:var(--ink)}
+.en{display:grid;grid-template-columns:200px minmax(0,1fr);gap:20px 32px;margin-top:30px;align-items:start}
+.cover{aspect-ratio:2/3;border-radius:3px 8px 8px 3px;padding:18px 16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:inset 8px 0 0 rgba(0,0,0,.18),inset 10px 0 0 rgba(255,255,255,.12),0 12px 18px rgba(0,0,0,.22)}
+.cover h3{font-family:"Alfa Slab One",serif;font-weight:400;font-size:24px;line-height:1.08;text-wrap:balance}
+.cover .aka{font-size:15px;font-weight:700;opacity:.92}
+.cover .imp{font-size:13px;font-weight:700;opacity:.85}
+.pair{display:flex;gap:8px;align-items:center;margin-top:12px;font-size:14px;color:var(--soft)}
+.pair svg{flex:none}
+.talker{position:relative;background:var(--kraft);color:var(--kink);border-radius:4px;padding:clamp(18px,2.5vw,28px);box-shadow:0 3px 0 rgba(0,0,0,.12)}
+.talker::before{content:"";position:absolute;top:-8px;left:28px;width:70px;height:18px;background:rgba(255,255,255,.55);transform:rotate(-3deg)}
+.talker .sp{font-family:"Patrick Hand",cursive;font-size:24px;line-height:1.1;color:#8e2c3b}
+.talker .desc{margin-top:6px}
+.three{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px 28px;margin-top:18px;padding-top:16px;border-top:1.5px dashed rgba(42,33,22,.35)}
+.three h4{font-family:"Patrick Hand",cursive;font-weight:400;font-size:24px;line-height:1.1}
+.three p{font-size:16px;margin-top:6px}
+.where{font-weight:700;font-size:14px;margin-top:2px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.place{margin-top:18px;padding:14px 16px;background:rgba(255,255,255,.45);border-radius:6px}
+.place h4{font-family:"Patrick Hand",cursive;font-weight:400;font-size:24px;line-height:1.1;color:#1f6f78}
+.place p{font-size:16px;margin-top:6px}
+.tags span{font-size:14px;font-weight:700;padding:3px 10px;border-radius:999px;background:rgba(42,33,22,.1)}
+@media (max-width:820px){.en{grid-template-columns:minmax(0,1fr)}.cover{aspect-ratio:auto;min-height:150px;max-width:none}.three{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="staff-picks" aria-labelledby="enH">
+ <div class="wrap">
+  <div class="sec-head">
+   <div><p class="kicker">Part B</p><h2 id="enH">Staff picks</h2></div>
+   <p>Ten survival specials: the ones I reach for most. Each has a handwritten shelf talker, like the ones taped to bookstore shelves, and a drink to go with it.</p>
+  </div>
+  <p class="legend"><span><b>The blurb</b> · what it is and how it runs</span><span><b>Why we love it</b> · its purpose</span><span><b>Example use</b> · a lesson example</span><span><b>From my placement</b> · what I did with my Grade 2/3 class</span></p>
+  <div id="enList"></div>
+  <p class="empty" id="enEmpty">No staff picks match. Try another subject.</p>
+ </div>
+</section>
+
+<style>
+.owner{background:var(--wall);color:var(--warm)}
+.owner .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 56px;align-items:start}
+.owner h2{font-family:"Alfa Slab One",serif;font-weight:400;font-size:clamp(36px,4.6vw,52px);line-height:1.05}
+.owner .kicker{color:var(--mus)}
+.owner .txt{display:grid;gap:14px;max-width:66ch;color:#e9e1d0}
+.owner .txt p:first-child{font-size:20px;color:var(--warm)}
+.foot{background:var(--wall2);color:#c9c3b5;font-size:15px;padding:22px max(5vw,16px) 30px}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+@media (max-width:760px){.owner .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band owner" id="owner" aria-labelledby="ownH">
+ <div class="wrap">
+  <div><p class="kicker">From behind the counter</p><h2 id="ownH">A note from the owner</h2></div>
+  <div class="txt">
+   <p>This café runs on learner-centred constructivism. Kids build understanding by doing things, talking with each other and making connections, and my job is to set up the classroom so that can happen.</p>
+   <p>So nearly every title on these shelves has students thinking out loud, working with a partner, handling materials or moving around. The paperbacks are quick routines I can pull into any lesson. The staff picks are bigger structures I plan whole lessons and units around.</p>
+   <p>Learning centres, guided reading, choice boards and movement breaks also give me ways to differentiate for kids who need more time, more movement or more hands-on work. And yes, the coffee is for the teacher.</p>
+  </div>
+ </div>
+</section>
+<footer class="foot">
+ <div class="wrap">
+  <span>Teacher Survival Café · Teacher Toolkit · EDUC 4736, Assignment 4</span>
+  <span>Madison Devlin · December 2026</span>
+ </div>
+</footer>
+
+<style>
+@media print{
+:root{--bg:#fff;--ink:#111;--soft:#333;--line:#999;--card:#fff;--wall:#fff;--wall2:#fff;--warm:#111;--kraft:#fff}
+body{font-size:12pt}
+.top nav,.tools,.blind,.shelves{display:none}
+.shop,.owner,.foot,#staff-picks{background:#fff;color:#111}
+.owner .txt,.owner .txt p:first-child,.lede,.course,.by{color:#111}
+.ap,.en{break-inside:avoid}
+.talker{border:1.5px solid #111;box-shadow:none}
+}
+</style>
+
+<script>
+{
+const SUBJ=["All","Language","Math","Science","Social Studies","Health & PE","Arts"];
+const GROUPS=[
+ {t:"Group reads",k:"cooperative learning"},
+ {t:"Maps & charts",k:"graphic organizers & visual tools"},
+ {t:"Story corner",k:"literacy, oral language & drama"}
+];
+const AP=[
+ {g:0,n:"Think-Pair-Share",s:["Any"],d:"Students think quietly about a question, talk it over with a partner, then share with the class. The quiet time gives everyone a chance to come up with an idea, and trying it out on a partner first makes sharing with the whole group less scary."},
+ {g:0,n:"Turn and Talk",s:["Language","Any"],d:"The teacher pauses a lesson or read-aloud, and students turn to an assigned talk partner to answer a quick prompt. Every student gets to say their idea out loud, including the ones who rarely put a hand up."},
+ {g:0,n:"Jigsaw",s:["Science","Social Studies"],d:"Students are divided into “expert groups” that are responsible for one part of a topic. Then they move into new groups where each student teaches their section to others. Everyone becomes an expert after listening to the others."},
+ {g:0,n:"Gallery Walk",s:["Any"],d:"Charts, questions or student work are displayed around the room, and small groups rotate between them adding answers, comments or sticky-note questions. Kids get out of their seats and respond to each other’s thinking as they go."},
+ {g:0,n:"Four Corners",s:["Health & PE","Language","Math"],d:"Each corner of the room represents an answer, opinion, or choice, and students walk to the one that matches what they think. They talk it over with the others in that corner, and one person explains the group’s reasoning to the class."},
+ {g:0,n:"Inside-Outside Circle",s:["Language"],d:"Students form two circles, with one circle facing outward and the other facing inward so everyone has a partner. Students discuss a question or prompt before one circle rotates to new pairs. This allows students to discuss their answers with others."},
+ {g:0,n:"Round Robin",s:["Any"],d:"Students sit in small groups and take turns sharing an idea or answer, going around the circle so everyone has a turn before anyone speaks twice. It makes sure every student’s voice is heard and keeps one person from taking over the discussion."},
+ {g:0,n:"Snowball",s:["Any"],d:"Students write an idea, answer or question on paper, crumple it up and toss it into the middle of the room. Each student grabs a different snowball to read or answer. Nobody knows whose is whose, so shy students share more freely, and the kids love the throwing part."},
+ {g:1,n:"Anchor Charts",s:["Any"],d:"The teacher and students work together to build a chart during a lesson, recording the key steps, strategies, ideas, or vocabulary. The chart is displayed on the wall afterward, and since students helped make it, they’re more likely to look at it when they work on their own."},
+ {g:1,n:"KWL Chart",s:["Science","Social Studies"],d:"Students complete a chart with three sections: what they know, what they want to know, and what they have learned about a topic. Students fill in the first two sections before a lesson or unit and complete the last section afterward."},
+ {g:1,n:"Venn Diagram",s:["Language","Science","Social Studies"],d:"Students use two or more overlapping circles to compare and contrast characters, objects, animals, ideas, etc. Similarities are recorded in the overlapping sections, while differences are written in the outer sections."},
+ {g:1,n:"Fishbone Diagram",s:["Language","Science"],d:"The problem or event goes at the fish’s head and the possible causes go along the bones. Students use it to work out cause and effect, like why a character made a choice or why a plant didn’t grow. It also allows students to break down information and understand why something happened."},
+ {g:1,n:"Hamburger Paragraph",s:["Language"],d:"Students use the parts of a hamburger to organize a paragraph. The top bun represents the topic sentence, the fillings represent supporting details, and the bottom bun represents the concluding sentence."},
+ {g:1,n:"Frayer Model",s:["Language","Math","Science"],d:"A four-square organizer for a new word: its definition, characteristics, examples and non-examples. Sorting examples from non-examples helps students understand a word much better than memorizing a definition."},
+ {g:2,n:"Think-Aloud",s:["Language","Math"],d:"The teacher talks through their thinking while modelling a skill, like sounding out a tricky word, making a prediction or solving a problem. Students hear each step a good reader or problem-solver goes through, so they can try those steps themselves."},
+ {g:2,n:"Word Wall",s:["Language"],d:"A display of high-frequency words and unit vocabulary that the class adds to all year. Students check it while they read and write, and it’s handy for quick word games."},
+ {g:2,n:"Readers’ Theatre",s:["Language","Arts"],d:"Students perform a script by reading their parts aloud, using their voices and expression instead of costumes or sets. They rehearse the same lines several times, which builds reading fluency and confidence."},
+ {g:2,n:"Echo and Choral Reading",s:["Language"],d:"In echo reading, the teacher reads a line with expression and the students repeat it. In choral reading, the whole class reads together. Both let students practise reading smoothly with a model to follow and the group to back them up."},
+ {g:2,n:"Picture Walk",s:["Language"],d:"Before reading, the class flips through the book’s illustrations page by page, without reading the text. Students make predictions about what might happen, describe what they notice, and identify key vocabulary. By the time students begin reading, they have some familiarity with the story and vocabulary and are curious to find out what happens."},
+ {g:2,n:"Tableau",s:["Arts","Language","Social Studies"],d:"Small groups use their bodies to make a frozen “photograph” of a key moment from a story, event or concept. Classmates guess what the scene shows, and the teacher can tap a student on the shoulder to hear them speak as their character."}
+];
+const EN=[
+ {n:"Gradual Release of Responsibility",aka:"I do, We do, You do",s:["Language","Any"],tags:["Introducing a new skill","Modelling","Scaffolded practice"],
+  d:"The teacher shifts the responsibility of a new skill over to students in stages. The teacher models and explains it first (I do), the class practises it together with lots of prompting (We do), and then students try it with a partner and finally on their own (You do).",
+  why:"It is great when teaching a new skill directly. It allows students to get enough guidance and practice to make sure they are ready before doing it on their own. Gradual release also allows teachers to identify students who may need additional support.",
+  where:"Language, writing",
+  serve:"For writing a strong opening sentence, I’d rewrite a “boring” opening on chart paper and think out loud while I do it. Then we’d fix a second one together, partners would revise a third, and finally each student would write the opening of their own personal narrative.",
+  place:"During my Grade 2/3 placement, in a lesson on procedural writing, I used gradual release of responsibility to teach students how to use time-order words. First, I modelled how to organize instructions using words such as first, next, then, and finally (I do). Then, we created a set of instructions as a class using time-order words (We do), before students completed a procedural writing worksheet independently, organizing steps in the correct order (You do)."},
+ {n:"Interactive Read-Aloud",aka:"reading with planned stops",s:["Language","Health & PE"],tags:["Comprehension","Vocabulary","Discussion"],
+  d:"The teacher reads a picture book aloud and stops at planned points to ask questions, think out loud and have students turn and talk. At each stop, students predict, make inferences and connect the story to their own lives.",
+  why:"Interactive read-alouds allow teachers to use books that may be above students’ independent reading levels to develop comprehension and vocabulary. Students also hear how skilled readers think about and make sense of a text. This strategy can be used to introduce a topic or concept from another subject area.",
+  where:"Language + Health (social-emotional learning)",
+  serve:"I’d read A Family Is a Family Is a Family by Sara O’Leary, planning three discussion stops throughout the story. First, students would make a prediction based on the book’s cover. Next, they would make an inference about how the children in the story feel when sharing what makes their families special. Finally, students would make a personal connection by sharing something that makes their own family unique. Partners would turn and talk at each stop, and at the end of the lesson, we would discuss the different ways families can look and things that make each family special.",
+  place:"During my Grade 2/3 placement, I used picture book read-alouds to engage students and encourage them to think more deeply about a story. I paused at different points to ask questions, encourage predictions, and give students opportunities to turn and talk with a partner. This allowed students to practise their comprehension skills, make connections to their own experiences, and hear different perspectives from their classmates."},
+ {n:"Interactive Writing",aka:"sharing the pen",s:["Language"],tags:["Modelling writing","Spelling & punctuation","Shared composing"],
+  d:"The teacher and class work together to create a piece of writing. The class decides what to say, and the teacher “shares the pen,” calling students up to write the letters, words or punctuation they’re ready for while the teacher writes the rest.",
+  why:"Interactive writing allows students to see and participate in the writing process while working on their spelling, punctuation, and sentence structure skills. It gives every student an opportunity to contribute to a shared piece of writing with teacher support.",
+  where:"Language, writing",
+  serve:"After a class event like a pumpkin-carving afternoon or a field trip, the class could work together to write a thank-you letter on chart paper. Students would help decide what the letter should say, and different students would take turns coming to the chart to add their piece. Once completed, the letter could be sent to its intended audience.",
+  place:"During my placement, I had opportunities to involve students in shared writing activities. Students contributed their ideas while I guided them through organizing sentences and thinking about spelling, punctuation, and capital letters. This helped students see how their ideas could come together to create a complete piece of writing."},
+ {n:"Story Map",aka:"graphic organizer for stories",s:["Language"],tags:["Summarizing","Retelling","Planning writing"],
+  d:"A graphic organizer that helps students identify the important parts of a story, including the characters, setting, problem, main events, and solution. Students can draw pictures or write their answers in each section, making it accessible for readers at different levels.",
+  why:"Story maps help students develop their reading comprehension by organizing important details and understanding how a story is structured. They can be used to retell and summarize stories while helping students recognize the beginning, middle, and end. Students can also use story maps to plan and organize their own writing.",
+  where:"Language, reading & writing",
+  serve:"After a read-aloud, we’d fill in a story map as a class. Next, students would work in partners to complete a story map for a book they read during guided reading. Finally, students would use a blank story map to plan the beginning, middle and end of their own story before they start writing."},
+ {n:"Learning Centres",aka:"stations",s:["Math","Any"],tags:["Differentiation","Independent practice","Small-group teaching"],
+  d:"Learning centres are activities or stations set up around the classroom that students rotate through in small groups. Each centre focuses on a different activity connected to the same learning goal. While students work independently or with their group, the teacher can work with a small group at a station, providing additional support.",
+  why:"Learning centres allow students to practise their skills at their own level while providing opportunities for hands-on learning and collaboration. They also give the teacher time to work with small groups and provide more individualized instruction. Over time, students develop independence, responsibility, and routines for working through activities.",
+  where:"Math, number",
+  serve:"For a lesson on two-digit numbers, students could rotate through four 15-minute stations. The stations could include regrouping with base-ten blocks at the teacher’s table, a place-value dice game with a partner, a math vocabulary sort, and a “build the number” challenge using snap cubes. A picture rotation chart and visual timer would help students move between stations independently."},
+ {n:"Guided Reading",aka:"small-group reading",s:["Language"],tags:["Differentiation","Reading strategies","Small-group teaching"],
+  d:"The teacher meets with a small group of students who read at a similar level, using a book that is just a little challenging for them. The teacher introduces the book, students read it on their own in quiet voices while the teacher listens in and coaches, and the group talks about the story afterward.",
+  why:"Guided reading lets the teacher give each group targeted support at the level they need. Students practise decoding and comprehension strategies with the teacher right beside them, and the teacher can see exactly where each reader needs help.",
+  where:"Language, reading",
+  serve:"While the rest of the class works at literacy centres, I’d meet with a group of four readers at the back table. We’d do a quick picture walk of a levelled book and preview a few tricky words, then I’d listen to each student read and coach them to use strategies like checking the picture or chunking a word. We’d finish by retelling the story together."},
+  {n:"Choice Boards",aka:"tic-tac-toe boards",s:["Language","Any"],tags:["Differentiation","Student choice","Independent practice"],
+  d:"A visual organizer that presents students with different activities or tasks to demonstrate their learning. Students choose from a variety of options, often connected to the same learning goal. The activities may involve writing, drawing, creating, or explaining.",
+  why:"Choice boards give students some control over their learning and allow them to demonstrate their understanding in ways that match their interests, strengths, and learning preferences. They can increase motivation, encourage independence, and provide opportunities for students to work at their own pace.",
+  where:"Language, reading response",
+  serve:"After reading a book, students can use a choice board to demonstrate their understanding. Options could include drawing their favourite part and explaining why, writing a new ending, creating a character description, etc."},
+ {n:"Movement Integration",aka:"kinesthetic learning",s:["Math","Language","Health & PE","Any"],tags:["Engagement","Self-regulation","Memory"],
+  d:"Movement integration involves incorporating physical activity into classroom lessons to help students stay engaged while learning. Instead of sitting for the entire lesson, students participate in activities that combine movement with academic content.",
+  why:"Movement integration gives students opportunities to be physically active while practising important skills and concepts. It can help improve focus, engagement, and participation while providing a fun and interactive way to reinforce learning.",
+  where:"Math, addition · Language, parts of speech",
+  serve:"During a math lesson on addition, the teacher could place number cards around the classroom. Students move around the room to find two numbers that add up to a given sum. In a Language lesson, students could move to different areas of the room to identify nouns, verbs, or adjectives."},
+ {n:"Inquiry-Based Learning",aka:"starting from wonder",s:["Science","Any"],tags:["Questioning","Investigating","Curiosity"],
+  d:"Inquiry-based learning is an approach where students explore a topic by asking questions, investigating, and finding answers. Rather than simply being given information by the teacher, students take an active role in their learning while the teacher guides and supports their discoveries.",
+  why:"Inquiry-based learning encourages curiosity, critical thinking, problem-solving, and independent learning. It allows students to explore topics that interest them, make connections to what they already know, and develop a deeper understanding through hands-on investigation.",
+  where:"Science, growth and changes in plants",
+  serve:"During a Science lesson on plants, the teacher could begin by asking, “What do plants need to grow?” Students would share their ideas and develop questions to investigate. In small groups, they could plant seeds in different conditions, such as with and without sunlight or water. Students would observe and record changes over time before discussing what they discovered.",
+  place:"During my placement, inquiry-based learning was used to encourage students to take an active role in exploring new topics. It allowed me to start with open-ended questions and let students share their predictions, investigate their ideas, and discuss their findings. This gave students the opportunity to ask questions, learn from each other, and develop their own understanding rather than simply being told the answers."},
+ {n:"Placemat",aka:"group brainstorm",s:["Science","Any"],tags:["Brainstorming","Building consensus","Cooperative learning"],
+  d:"A collaborative learning strategy where students work in small groups using a large sheet of paper divided into sections, with one section for each student and a shared space in the middle. Each student writes or draws their ideas in their section before the group discusses their responses and agrees on key ideas to put in the centre.",
+  why:"Everyone is encouraged to contribute their own thinking while working together as a group. It develops communication, collaboration, and critical thinking skills. It also allows students to consider different perspectives and build on one another’s ideas.",
+  where:"Science, animal needs and habitats",
+  serve:"During a lesson about animal habitats, students work in groups using a placemat. Each student draws or writes one thing an animal needs to survive in their own section. The group then discusses their ideas and chooses the most important needs to record in the centre of the placemat."}
+];
+const SPINE={"Gradual Release of Responsibility":"Gradual Release","Concrete-Representational-Abstract":"CRA Sequence","Interactive Read-Aloud":"Interactive Read-Aloud","Numbered Heads Together":"Numbered Heads","Echo and Choral Reading":"Echo & Choral Reading","Inquiry-Based Learning":"Inquiry Learning"};
+const DRINK={"Gradual Release of Responsibility":"a pour-over: slow, steady, one stage at a time","Interactive Read-Aloud":"hot chocolate on the carpet","Interactive Writing":"a shared pot of tea","Story Map":"a tasting flight: beginning, middle, end","Learning Centres":"the sampler tray","Guided Reading":"a small-batch brew","Choice Boards":"a flight, your pick of three","Movement Integration":"iced cold brew, for the wiggles","Inquiry-Based Learning":"the mystery roast","Placemat":"a pitcher for the table"};
+const COL=[["var(--ox)","#fff"],["var(--teal)","#fff"],["var(--mus)","#2a2116"],["var(--navy)","#fff"],["var(--plum)","#fff"],["var(--coral)","#2a2116"],["#3c4a3e","#fff"],["#b9a47c","#2a2116"]];
+const slug=t=>t.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const pairs=s=>{const r=s.filter(x=>x!=="Any");return r.length?r.join(" · ")+(s.includes("Any")?" · any subject":""):"any subject"};
+const call=n=>"371.3 "+n.replace(/[^A-Za-z]/g,"").slice(0,3).toUpperCase();
+const $=id=>document.getElementById(id);
+const H=[132,150,140,158,128,146,136,154,142,130,150,138,156,134,148,128,144,152,136,146];
+$("shelfA").innerHTML=AP.map((a,i)=>{const c=COL[(i*3)%COL.length];return `<a class="spine" href="#${slug(a.n)}" style="height:${H[i]}px;background:${c[0]};color:${c[1]}">${SPINE[a.n]||a.n}</a>`}).join("");
+$("shelfB").innerHTML=EN.map((e,i)=>{const c=COL[(i*5+1)%6];return `<a class="spine hc" href="#${slug(e.n)}" style="height:${186+(i%3)*10}px;background:${c[0]};color:${c[1]}">${SPINE[e.n]||e.n}</a>`}).join("")+`<svg class="mug" viewBox="0 0 96 96" aria-hidden="true"><path d="M34 14c-5 6 5 10 0 16M48 10c-5 7 5 11 0 18M62 14c-5 6 5 10 0 16" fill="none" stroke="#efe6d4" stroke-width="2.5" stroke-linecap="round" opacity=".7"/><path d="M18 38h60v34c0 10-8 18-18 18H36c-10 0-18-8-18-18z" fill="#f2ead9"/><path d="M78 46c14 0 14 22 0 22" fill="none" stroke="#f2ead9" stroke-width="7"/><path d="M18 38h60v8H18z" fill="#6b4a2b"/><path d="M58 40v40c8-2 14-8 14-16V44z" fill="rgba(0,0,0,.1)"/></svg>`;
+$("apList").innerHTML=GROUPS.map((g,i)=>`<div class="group" data-g="${i}"><h3>${g.t}<span>${g.k}</span></h3><div class="grid">${AP.filter(a=>a.g===i).map(a=>`<article class="ap" id="${slug(a.n)}" data-s="${a.s.join("|")}"><p class="call"><span>${call(a.n)}</span><span>Part A</span></p><h4>${a.n}</h4><p>${a.d}</p><p class="pairs">Shelved under: ${pairs(a.s)}</p></article>`).join("")}</div></div>`).join("");
+const cup=`<svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 7h11v5a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M14 9h1.5a2 2 0 0 1 0 4H14" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>`;
+$("enList").innerHTML=EN.map((e,i)=>{const c=COL[(i*5+1)%6];return `<article class="en" id="${slug(e.n)}" data-s="${e.s.join("|")}"><div><div class="cover" style="background:${c[0]};color:${c[1]}"><div><h3>${e.n}</h3><p class="aka">${e.aka}</p></div><p class="imp">A Teacher Survival Café staff pick</p></div><p class="pair">${cup}<span>Pairs with ${DRINK[e.n]}</span></p></div><div class="talker"><p class="sp">Staff pick! The blurb:</p><p class="desc">${e.d}</p><div class="three"><div><h4>Why we love it</h4><p>${e.why}</p><div class="tags">${e.tags.map(t=>`<span>${t}</span>`).join("")}</div></div><div><h4>Example use</h4><p class="where">${e.where}</p><p>${e.serve}</p></div></div>${e.place?`<div class="place"><h4>From my placement</h4><p>${e.place}</p></div>`:""}</div></article>`}).join("");
+let subj="All";
+$("chips").innerHTML=SUBJ.map(s=>`<button class="chip" type="button" data-s="${s}" aria-pressed="${s==="All"}">${s}</button>`).join("");
+const apply=()=>{
+ const q=$("q").value.trim().toLowerCase();
+ const test=el=>{const ss=el.dataset.s.split("|");const ok=(subj==="All"||ss.includes(subj)||ss.includes("Any"))&&(!q||el.textContent.toLowerCase().includes(q));el.hidden=!ok;return ok};
+ let a=0;document.querySelectorAll(".group").forEach(g=>{let n=0;g.querySelectorAll(".ap").forEach(x=>{if(test(x))n++});g.hidden=!n;a+=n});
+ let e=0;document.querySelectorAll(".en").forEach(x=>{if(test(x))e++});
+ document.querySelectorAll(".spine").forEach(sp=>{const t=document.getElementById(sp.getAttribute("href").slice(1));sp.style.opacity=t&&t.hidden?.28:1});
+ $("apEmpty").style.display=a?"none":"block";$("enEmpty").style.display=e?"none":"block";
+ $("count").textContent=a+e===30?"Showing all 30 strategies":`Showing ${a+e} of 30 strategies · ${a} paperbacks, ${e} staff picks`;
+};
+const reset=()=>{subj="All";$("q").value="";document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.s==="All"));apply()};
+const flash=id=>{const t=document.getElementById(id);if(t){t.classList.remove("flash");void t.offsetWidth;t.classList.add("flash")}};
+$("chips").addEventListener("click",ev=>{const b=ev.target.closest(".chip");if(!b)return;subj=b.dataset.s;document.querySelectorAll(".chip").forEach(c=>c.setAttribute("aria-pressed",c===b));apply()});
+$("q").addEventListener("input",apply);
+document.querySelector(".shelves").addEventListener("click",ev=>{const sp=ev.target.closest(".spine");if(!sp)return;const id=sp.getAttribute("href").slice(1);if(document.getElementById(id)?.hidden)reset();flash(id)});
+const ALL=[...AP.map(a=>({n:a.n,d:a.d,h:GROUPS[a.g].k+" · "+pairs(a.s)})),...EN.map(e=>({n:e.n,d:e.d,h:e.tags.join(" · ").toLowerCase()}))];
+let pick=ALL.find(x=>x.n==="Think-Pair-Share"),open=false;
+const wrapNew=()=>{let p;do{p=ALL[Math.floor(Math.random()*ALL.length)]}while(p===pick);pick=p;$("bHint").textContent="“"+p.h+"”"};
+$("bBtn").addEventListener("click",()=>{
+ const b=$("blind");
+ if(!open){$("bName").textContent=pick.n;$("bTxt").textContent=pick.d.split(/(?<=\.)\s/)[0];$("bLink").setAttribute("href","#"+slug(pick.n));$("bWrapped").hidden=true;$("bOpen").hidden=false;$("bLink").hidden=false;$("bBtn").textContent="Wrap another";b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");open=true}
+ else{wrapNew();$("bWrapped").hidden=false;$("bOpen").hidden=true;$("bLink").hidden=true;$("bBtn").textContent="Unwrap it";open=false}
+});
+$("bLink").addEventListener("click",()=>{reset();flash(slug(pick.n))});
+$("bHint").textContent="“"+pick.h+"”";
+apply();
+}
+</script>
+</body>
+</html>
